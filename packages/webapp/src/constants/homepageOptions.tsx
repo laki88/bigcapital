@@ -18,43 +18,64 @@ import {
   ReportsAction,
 } from './abilityOption';
 
-export const accountsReceivable = [
+export const workflowSections = [
   {
-    sectionTitle: <T id={'accounts_receivable_a_r'} />,
-    shortcuts: [
+    sectionTitle: <T id={'accounts_payable_a_p'} />,
+    steps: [
       {
-        title: <T id={'sales_invoices'} />,
-        description: <T id={'tracking_sales_invoices_with_your_customers'} />,
-        link: '/invoices',
-        subject: AbilitySubject.Invoice,
-        ability: SaleInvoiceAction.View,
+        label: <T id={'purchase_invoices'} />,
+        link: '/bills',
+        subject: AbilitySubject.Bill,
+        ability: BillAction.View,
       },
       {
-        title: <T id={'sales_estimates'} />,
-        description: <T id={'manage_your_sales_estimates_to_create_quotes'} />,
+        label: <T id={'vendors'} />,
+        link: '/vendors',
+        subject: AbilitySubject.Vendor,
+        ability: VendorAction.View,
+      },
+      {
+        label: <T id={'vendors_payments'} />,
+        link: '/payments-made',
+        subject: AbilitySubject.PaymentMade,
+        ability: PaymentMadeAction.View,
+      },
+    ],
+  },
+  {
+    sectionTitle: <T id={'accounts_receivable_a_r'} />,
+    steps: [
+      {
+        label: <T id={'sales_estimates'} />,
         link: '/estimates',
         subject: AbilitySubject.Estimate,
         ability: SaleEstimateAction.View,
       },
       {
-        title: <T id={'sales_receipts'} />,
-        description: <T id={'manage_sales_receipts_for_sales_that_get_paid'} />,
+        label: <T id={'sales_invoices'} />,
+        link: '/invoices',
+        subject: AbilitySubject.Invoice,
+        ability: SaleInvoiceAction.View,
+      },
+      {
+        label: <T id={'sales_receipts'} />,
         link: '/receipts',
         subject: AbilitySubject.Receipt,
         ability: SaleReceiptAction.View,
       },
+    ],
+  },
+  {
+    sectionTitle: <T id={'customer_management'} />,
+    steps: [
       {
-        title: <T id={'customers'} />,
-        description: <T id={'manage_the_customers_relations_with_customer'} />,
+        label: <T id={'customers'} />,
         link: '/customers',
         subject: AbilitySubject.Customer,
         ability: CustomerAction.View,
       },
       {
-        title: <T id={'customers_payments'} />,
-        description: (
-          <T id={'manage_payment_transactions_from_your_customers'} />
-        ),
+        label: <T id={'customers_payments'} />,
         link: '/payments-received',
         subject: AbilitySubject.PaymentReceive,
         ability: PaymentReceiveAction.View,
@@ -63,113 +84,107 @@ export const accountsReceivable = [
   },
 ];
 
-export const accountsPayable = [
+export const sidebarItems = [
   {
-    sectionTitle: <T id={'accounts_payable_a_p'} />,
-    shortcuts: [
-      {
-        title: <T id={'purchase_invoices'} />,
-        description: (
-          <T id={'manage_the_purchase_invoices_with_your_vendors'} />
-        ),
-        link: '/bills',
-        subject: AbilitySubject.Bill,
-        ability: BillAction.View,
-      },
-      {
-        title: <T id={'vendors'} />,
-        description: (
-          <T id={'manage_the_vendors_relations_with_vendor_relations'} />
-        ),
-        link: '/vendors',
-        subject: AbilitySubject.Vendor,
-        ability: VendorAction.View,
-      },
-      {
-        title: <T id={'vendors_payments'} />,
-        description: <T id={'manage_payments_transactions_to_your_vendors'} />,
-        link: '/payments-made',
-        subject: AbilitySubject.PaymentMade,
-        ability: PaymentMadeAction.View,
-      },
-    ],
+    title: <T id={'financial_statements'} />,
+    link: '/financial-reports',
+    icon: 'chart',
+    subject: AbilitySubject.Report,
+    ability: ReportsAction.ALL,
+  },
+  {
+    title: <T id={'chart_of_accounts'} />,
+    link: '/accounts',
+    icon: 'th',
+    subject: AbilitySubject.Account,
+    ability: AccountAction.View,
+  },
+  {
+    title: <T id={'manual_journal'} />,
+    link: '/manual-journals',
+    icon: 'edit',
+    subject: AbilitySubject.ManualJournal,
+    ability: ManualJournalAction.View,
+  },
+  {
+    title: <T id={'expenses'} />,
+    link: '/expenses',
+    icon: 'credit-card',
+    subject: AbilitySubject.Expense,
+    ability: ExpenseAction.View,
+  },
+  {
+    title: <T id={'products_services_inventory'} />,
+    link: '/items',
+    icon: 'cube',
+    subject: AbilitySubject.Item,
+    ability: ItemAction.View,
+  },
+  {
+    title: <T id={'inventory_adjustments'} />,
+    link: '/inventory-adjustments',
+    icon: 'settings',
+    subject: AbilitySubject.InventoryAdjustment,
+    ability: SaleInvoiceAction.View,
   },
 ];
 
-export const financialAccounting = [
+// QB-style setup checklist items
+export const setupChecklistItems = [
   {
-    sectionTitle: <T id={'financial_accounting'} />,
-    shortcuts: [
+    id: 'business-info',
+    title: 'Add more business info',
+    description: 'Fill in your company details to get the most out of Bigcapital.',
+    steps: [],
+    link: '/preferences/general',
+    linkLabel: 'Go',
+  },
+  {
+    id: 'organize-expenses',
+    title: 'Organize expenses',
+    description: 'Start tracking your expenses to stay organized',
+    steps: [
       {
-        title: <T id={'chart_of_accounts'} />,
-        description: (
-          <T
-            id={
-              'manage_your_accounts_chart_to_record_your_transactions_and_categories'
-            }
-          />
-        ),
-        link: '/accounts',
-        subject: AbilitySubject.Account,
-        ability: AccountAction.View,
+        number: 1,
+        label: 'Link your business accounts',
+        detail: 'Import your transactions without data entry.',
+        link: '/cashflow-accounts',
+        linkLabel: 'Go',
       },
       {
-        title: <T id={'manual_journal'} />,
-        description: (
-          <T id={'manage_manual_journal_transactions_on_accounts'} />
-        ),
-        link: '/manual-journals',
-        subject: AbilitySubject.ManualJournal,
-        ability: ManualJournalAction.View,
-      },
-      {
-        title: <T id={'expenses'} />,
-        description: (
-          <T id={'track_your_indirect_expenses_under_specific_categories'} />
-        ),
-        link: '/expenses',
-        subject: AbilitySubject.Expense,
-        ability: ExpenseAction.View,
-      },
-      {
-        title: <T id={'financial_statements'} />,
-        description: (
-          <T id={'show_financial_reports_about_your_organization'} />
-        ),
-        link: '/financial-reports',
-        subject: AbilitySubject.Report,
-        ability: ReportsAction.ALL,
+        number: 2,
+        label: 'Confirm categorized expenses',
+        detail: 'Show us how to automate more work for you.',
+        link: null,
+        linkLabel: null,
       },
     ],
   },
-];
-
-export const productsServices = [
   {
-    sectionTitle: <T id={'products_services_inventory'} />,
-    shortcuts: [
+    id: 'get-paid',
+    title: 'Get paid online',
+    description: 'Send invoices and get paid faster.',
+    steps: [
       {
-        title: <T id={'products_services'} />,
-        description: (
-          <T id={'manage_your_products_inventory_or_non_inventory'} />
-        ),
+        number: 1,
+        label: 'Create your first invoice',
+        detail: 'Bill customers professionally with custom invoices.',
+        link: '/invoices/new',
+        linkLabel: 'Create Invoice',
+      },
+    ],
+  },
+  {
+    id: 'ready-to-invoice',
+    title: 'Get ready to invoice',
+    description: 'Set up your products and services for faster invoicing.',
+    steps: [
+      {
+        number: 1,
+        label: 'Add products & services',
+        detail: 'Add items you sell to create invoices quickly.',
         link: '/items',
-        subject: AbilitySubject.Item,
-        ability: ItemAction.View,
-      },
-      {
-        title: <T id={'products_services_categories'} />,
-        description: <T id={'group_your_products_and_service'} />,
-        link: 'items/categories',
-      },
-      {
-        title: <T id={'inventory_adjustments'} />,
-        description: (
-          <T id={'manage_your_inventory_adjustment_of_inventory_items'} />
-        ),
-        link: '/inventory-adjustments',
-        subject: AbilitySubject.InventoryAdjustment,
-        ability: SaleInvoiceAction.View,
+        linkLabel: 'Go',
       },
     ],
   },

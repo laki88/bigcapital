@@ -17,3 +17,19 @@ export const useFilterShortcutBoxesSection = (section) => {
     })
     .filter(({ shortcuts }) => !isEmpty(shortcuts));
 };
+
+export const useFilterWorkflowSteps = (steps) => {
+  const ability = useAbilityContext();
+
+  return steps.filter(
+    (step) => !step.subject || ability.can(step.ability, step.subject),
+  );
+};
+
+export const useFilterSidebarItems = (items) => {
+  const ability = useAbilityContext();
+
+  return items.filter(
+    (item) => !item.subject || ability.can(item.ability, item.subject),
+  );
+};

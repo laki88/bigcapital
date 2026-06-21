@@ -12,6 +12,7 @@ import {
   AccountTransactionsProvider,
   useAccountTransactionsContext,
 } from './AccountTransactionsProvider';
+
 import { AccountTransactionsDetailsBar } from './AccountTransactionsDetailsBar';
 import { AccountTransactionsFilterTabs } from './AccountTransactionsFilterTabs';
 import { AppContentShell } from '@/components/AppShell';
@@ -36,6 +37,44 @@ function AccountTransactionsListRoot({
   );
 }
 
+function AccountCard() {
+  const { currentAccount, bankAccountMetaSummary } = useAccountTransactionsContext();
+
+  if (!currentAccount) return null;
+
+  const uncategorizedCount =
+    bankAccountMetaSummary?.totalUncategorizedTransactions || 0;
+
+  return (
+    <div className="qb-account-card-wrap">
+      <div className="qb-account-card">
+        <div className="qb-account-card__icon">
+          <span className="qb-account-card__icon-inner">
+            {currentAccount.name?.charAt(0) || 'A'}
+          </span>
+        </div>
+        <div className="qb-account-card__info">
+          <div className="qb-account-card__name">
+            {currentAccount.name}
+            {currentAccount.account_mask && (
+              <span className="qb-account-card__mask">
+                {' '}({currentAccount.account_mask})
+              </span>
+            )}
+          </div>
+          <div className="qb-account-card__balance">
+            {currentAccount.formatted_amount || '$0.00'}
+          </div>
+          <div className="qb-account-card__meta">moments ago</div>
+        </div>
+        {uncategorizedCount > 0 && (
+          <span className="qb-account-card__badge">{uncategorizedCount}</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function AccountTransactionsMain() {
   const { setScrollableRef } = useAccountTransactionsContext();
 
@@ -46,6 +85,7 @@ function AccountTransactionsMain() {
       <AccountTransactionsDetailsBar />
 
       <DashboardPageContent>
+        <AccountCard />
         <AccountTransactionsFilterTabs />
 
         <Suspense fallback={<Spinner size={30} />}>

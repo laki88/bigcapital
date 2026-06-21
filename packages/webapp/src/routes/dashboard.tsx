@@ -243,6 +243,20 @@ export const getDashboardRoutes = () => [
     subscriptionActive: [SUBSCRIPTION_TYPE.MAIN],
   },
   {
+    path: `/financial-reports/profit-loss-sheet/transactions/:accountId`,
+    component: lazy(
+      () =>
+        import(
+          '@/containers/FinancialStatements/ProfitLossSheet/ProfitLossAccountTransactions'
+        ),
+    ),
+    breadcrumb: intl.get('account_transactions'),
+    pageTitle: intl.get('account_transactions'),
+    backLink: true,
+    sidebarExpand: false,
+    subscriptionActive: [SUBSCRIPTION_TYPE.MAIN],
+  },
+  {
     path: `/financial-reports/profit-loss-sheet`,
     component: lazy(
       () =>

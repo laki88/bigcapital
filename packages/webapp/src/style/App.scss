@@ -108,7 +108,32 @@ body.hide-scrollbar .Pane2 {
 }
 
 .bp4-progress-bar.bp4-intent-primary .bp4-progress-meter {
-  background-color: #0066ff;
+  background-color: #2CA01C;
+}
+
+// QB-style green primary buttons
+.bp4-button.bp4-intent-primary {
+  background-color: #2CA01C;
+  background-image: none;
+  box-shadow: none;
+
+  &:hover {
+    background-color: #238016;
+    box-shadow: none;
+  }
+
+  &:active {
+    background-color: #1a6010;
+  }
+}
+
+// QB-style tab underline indicator
+.bp4-tabs .bp4-tab-indicator {
+  background-color: #2CA01C;
+}
+
+.bp4-tabs .bp4-tab[aria-selected='true'] {
+  color: #2CA01C;
 }
 
 .ReactVirtualized__Collection {}

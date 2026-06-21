@@ -3,9 +3,9 @@
   "version": "0.10.2",
   "private": true,
   "dependencies": {
-    "@bigcapital/email-components": "*",
-    "@bigcapital/pdf-templates": "*",
-    "@bigcapital/utils": "*",
+    "@bigcapital/email-components": "workspace:*",
+    "@bigcapital/pdf-templates": "workspace:*",
+    "@bigcapital/utils": "workspace:*",
     "@blueprintjs-formik/core": "^0.3.7",
     "@blueprintjs-formik/datetime": "^0.4.0",
     "@blueprintjs-formik/select": "^0.4.5",
@@ -28,7 +28,7 @@
     "@testing-library/react": "^9.4.0",
     "@testing-library/user-event": "^7.2.1",
     "@tiptap/core": "2.1.13",
-    "@tiptap/extension-color": "latest",
+    "@tiptap/extension-color": "2.1.13",
     "@tiptap/extension-list-item": "2.1.13",
     "@tiptap/extension-text-style": "2.1.13",
     "@tiptap/pm": "2.1.13",
@@ -133,7 +133,7 @@
     "vite": "^5.1.6"
   },
   "scripts": {
-    "dev": "cross-env PORT=4000 vite",
+    "dev": "cross-env PORT=4000 vite --host",
     "build": "vite build",
     "preview": "cross-env PORT=4173 vite preview",
     "typecheck": "tsc --noEmit",

@@ -1,11 +1,19 @@
-import React, { useCallback, ComponentType } from 'react';
+import React, { useCallback, useEffect, ComponentType } from 'react';
 import intl from 'react-intl-universal';
 import { MenuItem } from '@blueprintjs/core';
 import { ItemRenderer, ItemPredicate } from '@blueprintjs/select';
 import { DialogsName } from '@/constants/dialogs';
+import { ACCOUNT_TYPES } from '@/constants/accountTypes';
 import { FSuggest, Suggest, FormattedMessage as T } from '@/components';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+import { AccountDialogAction } from '@/containers/Dialogs/AccountDialog/utils';
 import { usePreprocessingAccounts } from './_hooks';
+
+// Module-level store for pending account creation.
+// Persists across component remounts (e.g. when the table re-renders after
+// the accounts list refreshes). Stores the name and the filterByRootTypes
+// so only instances with matching filters pick up the result.
+let _pendingCreate: { name: string; filterByRootTypes: string[] } | null = null;
 
 // Account interface
 interface Account {
@@ -147,19 +155,58 @@ function withAccountsSuggestFieldLogic<C extends ComponentType<any>>(
     ...suggestProps
   }: AccountsSuggestFieldOwnProps &
     Omit<ComponentProps<C>, ProvidedSuggestProps>) {
+    // Extract onItemSelect so it doesn't override the blueprintjs-formik Suggest's
+    // internal `handleItemSelected`, which is responsible for calling onCreateItemSelect.
+    // Instead, adapt it to `onItemChange` which the wrapper properly calls for
+    // non-create item selections.
+    const { onItemSelect, ...restSuggestProps } = suggestProps as any;
+
     const filteredAccounts = usePreprocessingAccounts(items, {
       filterByParentTypes,
       filterByTypes,
       filterByNormal: filterByNormal ? [filterByNormal] : [],
       filterByRootTypes,
     });
+
+    // When the accounts list refreshes after creation, auto-select the newly created account.
+    // Uses a module-level variable so the pending name survives component remounts
+    // (the table re-renders and remounts cells when the accounts list updates).
+    // Matches by filterByRootTypes so only the instance that initiated the create picks it up.
+    const filterKey = JSON.stringify(filterByRootTypes);
+    useEffect(() => {
+      if (!_pendingCreate || !onItemSelect) return;
+      if (JSON.stringify(_pendingCreate.filterByRootTypes) !== filterKey) return;
+      const created = filteredAccounts.find((a) => a.name === _pendingCreate!.name);
+      if (created) {
+        onItemSelect(created);
+        _pendingCreate = null;
+      }
+    }, [filteredAccounts, onItemSelect, filterKey]);
+
     const handleCreateItemSelect = useCallback(
       (item: Account | Partial<Account>) => {
         if (!('id' in item) || !item.id) {
-          openDialog(DialogsName.AccountForm);
+          _pendingCreate = { name: item.name || '', filterByRootTypes };
+
+          // If the dropdown is filtered by root types, pre-fill the account type
+          // in the dialog so the created account matches this dropdown's filter.
+          // Prefer a type whose key matches the root type name (e.g. 'expense')
+          // over the first match (which could be 'cost-of-goods-sold').
+          const rootType = filterByRootTypes[0];
+          const defaultAccountType = filterByRootTypes.length
+            ? ACCOUNT_TYPES.find((t) => t.rootType === rootType && t.key === rootType)
+              || ACCOUNT_TYPES.find((t) => t.rootType === rootType)
+            : undefined;
+
+          openDialog(DialogsName.AccountForm, {
+            name: item.name,
+            ...(defaultAccountType
+              ? { accountType: defaultAccountType.key, action: AccountDialogAction.NewDefinedType }
+              : {}),
+          });
         }
       },
-      [openDialog],
+      [openDialog, filterByRootTypes],
     );
     // Maybe inject new item props to select component.
     const maybeCreateNewItemRenderer = allowCreate
@@ -182,7 +229,11 @@ function withAccountsSuggestFieldLogic<C extends ComponentType<any>>(
       popoverProps: { minimal: true, boundary: 'window' as const },
       createNewItemRenderer: maybeCreateNewItemRenderer,
       createNewItemFromQuery: maybeCreateNewItemFromQuery,
-      ...suggestProps,
+      // Convert onItemSelect(account) → onItemChange(value, account) so the
+      // blueprintjs-formik Suggest wrapper calls it correctly and the internal
+      // create-item handler remains intact.
+      ...(onItemSelect ? { onItemChange: (_value: any, item: Account) => onItemSelect(item) } : {}),
+      ...restSuggestProps,
     } as ComponentProps<C>;
 
     return <Component {...processedSuggestProps} />;

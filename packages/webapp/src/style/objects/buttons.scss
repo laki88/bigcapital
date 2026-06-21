@@ -37,6 +37,19 @@
       box-shadow: 0 0 0 transparent;
     }
   }
+
+  &.bp4-intent-primary {
+    background-color: #2CA01C;
+    background-image: none;
+
+    &:hover {
+      background-color: #238016;
+    }
+
+    &:active {
+      background-color: #1a6010;
+    }
+  }
 }
 
 .button--secondary {

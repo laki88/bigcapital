@@ -5,7 +5,7 @@ import { ContentTabs } from '@/components/ContentTabs/ContentTabs';
 import { useAccountTransactionsContext } from './AccountTransactionsProvider';
 
 const AccountContentTabs = styled(ContentTabs)`
-  margin: 15px 15px 0 15px;
+  margin: 0 0 0 0;
 `;
 
 export function AccountTransactionsFilterTabs() {
@@ -16,7 +16,9 @@ export function AccountTransactionsFilterTabs() {
     setFilterTab(value);
   };
 
-  // Detarmines whether show the uncategorized transactions tab.
+  const uncategorizedCount =
+    bankAccountMetaSummary?.totalUncategorizedTransactions || 0;
+
   const hasUncategorizedTransx = useMemo(
     () =>
       bankAccountMetaSummary?.totalUncategorizedTransactions > 0 ||
@@ -26,31 +28,30 @@ export function AccountTransactionsFilterTabs() {
   );
 
   return (
-    <AccountContentTabs value={filterTab} onChange={handleChange}>
-      <ContentTabs.Tab
-        id={'dashboard'}
-        title={'Dashboard'}
-        description={'Account Summary'}
-      />
-      {hasUncategorizedTransx && (
-        <ContentTabs.Tab
-          id={'uncategorized'}
-          title={
-            <>
-              <span style={{ color: 'var(--color-danger)' }}>
-                {currentAccount.uncategorized_transactions}
-              </span>{' '}
-              Uncategorized Transactions
-            </>
-          }
-          description={'For Bank Statement'}
-        />
-      )}
-      <ContentTabs.Tab
-        id="all"
-        title={'All Transactions'}
-        description={'In Bigcapital'}
-      />
-    </AccountContentTabs>
+    <div className="qb-review-tabs">
+      <button
+        className={`qb-review-tabs__tab ${filterTab === 'uncategorized' ? 'is-active' : ''}`}
+        onClick={() => handleChange('uncategorized')}
+      >
+        For review
+        {uncategorizedCount > 0 && (
+          <span className="qb-review-tabs__badge">{uncategorizedCount}</span>
+        )}
+      </button>
+
+      <button
+        className={`qb-review-tabs__tab ${filterTab === 'all' ? 'is-active' : ''}`}
+        onClick={() => handleChange('all')}
+      >
+        Categorized
+      </button>
+
+      <button
+        className={`qb-review-tabs__tab ${filterTab === 'dashboard' ? 'is-active' : ''}`}
+        onClick={() => handleChange('dashboard')}
+      >
+        Dashboard
+      </button>
+    </div>
   );
 }

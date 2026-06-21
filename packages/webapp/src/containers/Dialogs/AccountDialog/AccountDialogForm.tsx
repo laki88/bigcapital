@@ -105,6 +105,7 @@ function AccountFormDialogContent({
   // Form initial values in create and edit mode.
   const initialValues = {
     ...defaultInitialValues,
+    ...(payload?.name ? { name: payload.name } : {}),
     /**
      * We only care about the fields in the form. Previously unfilled optional
      * values such as `notes` come back from the API as null, so remove those

@@ -44,5 +44,10 @@
   },
   "dependencies": {
     "tsup": "^8.3.0"
+  },
+  "pnpm": {
+  "overrides": {
+    "@tiptap/extension-horizontal-rule": "2.1.13"
   }
+}
 }

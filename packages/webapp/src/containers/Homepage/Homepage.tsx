@@ -25,7 +25,7 @@ function DashboardHomepage({
 
   return (
     <DashboardInsider name="homepage">
-      <HomepageContent />
+      <HomepageContent organization={organization} />
     </DashboardInsider>
   );
 }

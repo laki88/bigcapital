@@ -1,6 +1,7 @@
 // @ts-nocheck
-import React from 'react';
+import React, { useCallback } from 'react';
 import styled from 'styled-components';
+import { useHistory } from 'react-router-dom';
 
 import { TableStyle } from '@/constants';
 import {
@@ -17,9 +18,12 @@ export default function ProfitLossSheetTable({
   // #ownProps
   companyName,
 }) {
+  const history = useHistory();
+
   // Profit/Loss sheet context.
   const {
     profitLossSheet: { table, query },
+    httpQuery,
   } = useProfitLossSheetContext();
 
   // Retrieves the profit/loss table columns.
@@ -29,6 +33,20 @@ export default function ProfitLossSheetTable({
   const expandedRows = React.useMemo(
     () => defaultExpanderReducer(table?.rows || [], 3),
     [table],
+  );
+
+  // Navigate to account transactions detail page when clicking an ACCOUNT row.
+  const handleCellClick = useCallback(
+    (cell) => {
+      const row = cell.row.original;
+      if (row.row_types?.includes('ACCOUNT') && row.id) {
+        const backQuery = new URLSearchParams(httpQuery).toString();
+        history.push(
+          `/financial-reports/profit-loss-sheet/transactions/${row.id}?backQuery=${encodeURIComponent(backQuery)}`,
+        );
+      }
+    },
+    [history, httpQuery],
   );
 
   return (
@@ -49,6 +67,7 @@ export default function ProfitLossSheetTable({
         expandToggleColumn={1}
         sticky={true}
         styleName={TableStyle.Constrant}
+        onCellClick={handleCellClick}
       />
     </FinancialSheet>
   );
@@ -73,6 +92,16 @@ const ProfitLossDataTable = styled(ReportDataTable)`
       &.is-expanded {
         .td:not(.name) .cell-inner {
           opacity: 0;
+        }
+      }
+      &.row_type--ACCOUNT {
+        cursor: pointer;
+
+        .td.name {
+          color: #0052cc;
+        }
+        &:hover .td {
+          background: #f8f9fc;
         }
       }
       &.row_type--TOTAL {

@@ -8,6 +8,7 @@ import { InvoicesListProvider } from './InvoicesListProvider';
 
 import InvoicesDataTable from './InvoicesDataTable';
 import InvoicesActionsBar from './InvoicesActionsBar';
+import { SalesNavigationTabs } from '@/containers/Sales/SalesNavigationTabs';
 
 import { withInvoices } from './withInvoices';
 import { withInvoiceActions } from './withInvoiceActions';
@@ -39,6 +40,7 @@ function InvoicesList({
       query={transformTableStateToQuery(invoicesTableState)}
       tableStateChanged={invoicesTableStateChanged}
     >
+      <SalesNavigationTabs />
       <InvoicesActionsBar />
 
       <DashboardPageContent>

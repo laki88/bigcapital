@@ -6,3 +6,137 @@
     .tbody {}
   }
 }
+
+// ── QB-style account card ─────────────────────────────────────────────────────
+.qb-account-card-wrap {
+  padding: 16px 16px 0;
+}
+
+.qb-account-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 14px 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  min-width: 260px;
+  position: relative;
+
+  &__icon {
+    width: 38px;
+    height: 38px;
+    background: #2CA01C;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__icon-inner {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  &__mask {
+    font-weight: 400;
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  &__balance {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  &__meta {
+    font-size: 11px;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #2CA01C;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 2px 7px;
+    min-width: 20px;
+    text-align: center;
+  }
+}
+
+// ── QB-style review tabs ──────────────────────────────────────────────────────
+.qb-review-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 12px 16px 0;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 0;
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+    margin-bottom: -1px;
+
+    &:hover {
+      color: #2CA01C;
+    }
+
+    &.is-active {
+      color: #2CA01C;
+      border-bottom-color: #2CA01C;
+      font-weight: 600;
+    }
+  }
+
+  &__badge {
+    background: #f0f0f0;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 1px 7px;
+    min-width: 20px;
+    text-align: center;
+
+    .is-active & {
+      background: #e8f5e9;
+      color: #2CA01C;
+    }
+  }
+}
